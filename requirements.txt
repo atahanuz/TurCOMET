@@ -1,0 +1,9 @@
+# Install with:  bash install.sh   (the numpy/protobuf pins below must be applied
+# AFTER unbabel-comet, which otherwise pulls incompatible numpy<2 / protobuf<5).
+unbabel-comet==2.2.7
+sentence-transformers>=3.0.0
+sacrebleu>=2.4.0
+zemberek-python>=0.2.3
+huggingface_hub>=0.23
+numpy==2.0.2
+protobuf>=5.29,<6
