@@ -1,5 +1,9 @@
-# xCOMET-XL-TR — English↔Turkish MT evaluation
+# TurCOMET — English↔Turkish MT evaluation
 
+
+> [!NOTE]  
+> **TurCOMET** was formerly known as **xCOMET-TR**. You may still encounter the old name in the codebase and scripts.
+> 
 A fine-tune of Unbabel's **[xCOMET-XL](https://huggingface.co/Unbabel/XCOMET-XL)**
 (3.5B params) specialised for **English↔Turkish** machine-translation quality
 estimation, augmented with 5 lexical features fused through a small bottleneck
