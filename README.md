@@ -90,6 +90,16 @@ residually to the pooled sentence embedding. The 5 features
    up on long inputs)
 5. **direction flag** (1.0 for en→tr, else 0.0)
 
+## Training
+
+The full training pipeline (feature pre-computation, data splitting,
+fine-tuning, held-out evaluation) is in
+[`finetune_scripts/`](finetune_scripts/), with a step-by-step README that
+reproduces the released checkpoint. The training data — the 35,357-row Turkish
+subset of the WMT 2017–2018 Direct Assessment corpus, including the exact
+pre-featurised train/val/test splits — is published at
+[`TurCOMET/wmt-da-en-tr_tr-en`](https://huggingface.co/datasets/TurCOMET/wmt-da-en-tr_tr-en).
+
 ## Notes & limitations
 
 - **BF16.** Published and loaded in bfloat16 (xCOMET-XL was trained bf16-mixed);
@@ -101,8 +111,11 @@ residually to the pooled sentence embedding. The 5 features
   average.
 - **Domain.** Fine-tuned on news-domain WMT-DA (2017–2018). Expect some shift on
   other domains.
-- **Turkish word-level supervision is heuristic** — no human MQM spans for
-  Turkish were available.
+- **The word-level (error-span) head is inherited unchanged from xCOMET-XL** —
+  no Turkish span supervision was used. A heuristic word-level pathway was
+  evaluated as an ablation, degraded correlation, and is disabled in the
+  released model (see `finetune_scripts/`); only the sentence-level bottleneck
+  is fine-tuned.
 
 ## Credits & license
 
